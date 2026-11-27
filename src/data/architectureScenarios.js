@@ -17,7 +17,7 @@ export const architectureScenarios = [
     id: "production-scaling",
     number: "01",
     navLabel: "Production Scaling & Reliability",
-    project: "Scrooge Casino / Daphnis Labs",
+    project: "Production platform / Daphnis Labs",
     domain: "Production reliability",
     title: "When horizontal scaling amplified a production outage.",
     summary: "Request-serving capacity and background execution were coupled. Adding API replicas also multiplied analytics and CRM work, increasing duplicate processing and MongoDB pressure.",

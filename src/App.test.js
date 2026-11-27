@@ -37,3 +37,12 @@ test('opens and closes the evidence-backed shipping workflow', () => {
   fireEvent.click(within(dialog).getByRole('button', { name: /close how i ship/i }));
   expect(screen.queryByRole('dialog', { name: /how i ship software/i })).not.toBeInTheDocument();
 });
+
+test('presents the product walkthrough inline without an unavailable external destination', () => {
+  render(<App />);
+
+  expect(screen.getByRole('button', { name: /watch the 2:25 product demo/i })).toBeInTheDocument();
+  const demo = screen.getByLabelText(/spotyouridea product demonstration/i);
+  expect(demo.querySelector('source')).toHaveAttribute('src', '/media/spot-your-idea-demo.mp4');
+  expect(screen.queryByRole('link', { name: /open live product/i })).not.toBeInTheDocument();
+});

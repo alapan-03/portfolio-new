@@ -490,7 +490,7 @@ export const career = [
     role: "Full Stack Engineer",
     company: "Daphnis Labs",
     detail:
-      "Engineering customer-facing and backend systems for Scrooge Casino. Resolved production scaling issues involving API replicas, background jobs, and MongoDB load; fixed purchase and analytics inconsistencies; delivered VIP, reward, payment, and administrative functionality; and led measurable web-performance improvements.",
+      "Engineering customer-facing and backend systems for a live consumer platform. Resolved production scaling issues involving API replicas, background jobs, and MongoDB load; fixed purchase and analytics inconsistencies; delivered VIP, reward, payment, and administrative functionality; and led measurable web-performance improvements.",
   },
   {
     date: "Independent · Ongoing",

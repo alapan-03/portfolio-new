@@ -18,7 +18,6 @@ const links = {
   github: "https://github.com/alapan-03",
   linkedin: "https://www.linkedin.com/in/alapan-kar-b7075b166/",
   email: "mailto:kalx.alapankar.1748395@gmail.com",
-  spotYourIdea: "https://reddit-scraper-fe.vercel.app/",
   patternRecall: "https://dsa-pattern-app-fe.vercel.app/",
 };
 
@@ -70,6 +69,7 @@ function SignalMark() {
 function Portfolio() {
   const root = useRef(null);
   const shippingModal = useRef(null);
+  const spotDemoVideo = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [shippingOpen, setShippingOpen] = useState(false);
 
@@ -390,10 +390,46 @@ function Portfolio() {
               <p>Evidence before implementation.</p>
               <p>SpotYourIdea is an AI-powered product-opportunity platform for founders and developers. It turns recurring complaints from discussions and app reviews into structured pain points, competitor intelligence, opportunity scores, and prototype plans.</p>
               <div className="spot-actions">
-                <a className="button button--primary" href={links.spotYourIdea} target="_blank" rel="noreferrer">Open live product</a>
+                <button
+                  className="button button--primary"
+                  type="button"
+                  aria-controls="spot-demo-video"
+                  onClick={() => {
+                    spotDemoVideo.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+                    spotDemoVideo.current?.play().catch(() => {});
+                  }}
+                >
+                  Watch the 2:25 product demo
+                </button>
               </div>
             </div>
           </div>
+
+          <figure className="spot-demo" data-reveal>
+            <div className="spot-demo-toolbar" aria-hidden="true">
+              <span className="spot-demo-dots"><i /><i /><i /></span>
+              <span className="spot-demo-address">RECORDED PRODUCT WALKTHROUGH</span>
+              <span className="spot-demo-status"><i /> DEMO</span>
+            </div>
+            <div className="spot-demo-screen">
+              <video
+                id="spot-demo-video"
+                ref={spotDemoVideo}
+                controls
+                playsInline
+                preload="metadata"
+                aria-label="SpotYourIdea product demonstration"
+              >
+                <source src="/media/spot-your-idea-demo.mp4" type="video/mp4" />
+                Your browser does not support embedded video.
+              </video>
+            </div>
+            <figcaption>
+              <span>Product tour / 02:25</span>
+              <p>A recorded walkthrough of the research experience, presented here while the live product is unavailable.</p>
+              <strong>Play inline · Fullscreen supported</strong>
+            </figcaption>
+          </figure>
 
           <div className="ownership-grid" data-stagger>
             <div><span>Product intelligence</span><p>Idea discovery, pain-point analysis, opportunity scoring, competitor research, and prototype planning.</p></div>

@@ -5,7 +5,7 @@
     "techStackBadges": ["React.js", "Node.js", "Gemini API", "Firebase", "Next.js", "Razorpay"],
     "description": "I built SpotYourIdea to help founders and developers decide what to prototype. It brings complaints from Reddit discussions and app store reviews into one place, shows how often a problem comes up, and lets builders compare existing products before choosing what to test.",
     "links": {
-      "demo": "https://reddit-scraper-fe.vercel.app/",
+      "demo": "",
       "github": "",
       "caseStudy": ""
     }
