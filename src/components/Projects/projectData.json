@@ -1,14 +1,9 @@
 [
   {
     "icon": "💡",
-    "projectName": "Reddit App Idea Extractor 💡",
-    "techStackBadges": ["React.js", "Node.js", "Gemini API", "Firebase"],
-    "features": [
-      "Automated extraction and summarization of Reddit user pain points and app ideas",
-      "Optimized architecture with daily data extraction, Gemini API processing, and Firestore fast retrieval",
-      "Helped entrepreneurs to find the next start up idea easily",
-      "It helps mitigate user's problems"
-    ],
+    "projectName": "SpotYourIdea",
+    "techStackBadges": ["React.js", "Node.js", "Gemini API", "Firebase", "Next.js", "Razorpay"],
+    "description": "I built SpotYourIdea to help founders and developers decide what to prototype. It brings complaints from Reddit discussions and app store reviews into one place, shows how often a problem comes up, and lets builders compare existing products before choosing what to test.",
     "links": {
       "demo": "https://reddit-scraper-fe.vercel.app/",
       "github": "",
@@ -34,7 +29,7 @@
   {
     "icon": "🧠",
     "projectName": "PatternRecall 🧠",
-    "techStackBadges": ["React.js", "Node.js"],
+    "techStackBadges": ["React.js", "Node.js", "Gemini API"],
     "features": [
       "Self-learning platform for DSA learners to upload failed problems (up to 50)",
       "Smart daily recommender system suggesting 2 pattern-based similar problems",
