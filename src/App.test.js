@@ -1,6 +1,10 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import App from './App';
 
+beforeEach(() => {
+  window.history.replaceState({}, '', '/');
+});
+
 test('renders the engineering identity', () => {
   render(<App />);
   expect(screen.getByRole('heading', { name: /i build.*i investigate.*i engineer.*i deliver/i })).toBeInTheDocument();
@@ -45,4 +49,48 @@ test('presents the product walkthrough inline without an unavailable external de
   const demo = screen.getByLabelText(/spotyouridea product demonstration/i);
   expect(demo.querySelector('source')).toHaveAttribute('src', '/media/spot-your-idea-demo.mp4');
   expect(screen.queryByRole('link', { name: /open live product/i })).not.toBeInTheDocument();
+});
+
+test('renders the FlowPop product route without a fake Play Store link', () => {
+  window.history.pushState({}, '', '/apps/flowpop');
+  render(<App />);
+
+  expect(screen.getByRole('heading', { name: /two ways to.*find the flow/i })).toBeInTheDocument();
+  expect(screen.getByText(/actual flowpop gameplay/i)).toBeInTheDocument();
+  expect(screen.getByText(/google play listing in preparation/i)).toBeInTheDocument();
+  expect(screen.queryByRole('link', { name: /google play/i })).not.toBeInTheDocument();
+});
+
+test('publishes FlowPop metadata on the permanent Netlify hostname', () => {
+  window.history.pushState({}, '', '/apps/flowpop/terms');
+  render(<App />);
+
+  expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://portfolio-flowpop.netlify.app/apps/flowpop/terms'
+  );
+  expect(document.querySelector('meta[property="og:url"]')).toHaveAttribute(
+    'content',
+    'https://portfolio-flowpop.netlify.app/apps/flowpop/terms'
+  );
+});
+
+test('separates current offline behavior from planned monetization in the privacy policy', () => {
+  window.history.pushState({}, '', '/apps/flowpop/privacy');
+  render(<App />);
+
+  expect(screen.getByRole('heading', { name: /privacy policy/i })).toBeInTheDocument();
+  expect(screen.getByText(/current preview build does not contain admob/i)).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: /current application: local data only/i })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: /planned google play billing/i })).toBeInTheDocument();
+});
+
+test('publishes package-aware support information and progress limitations', () => {
+  window.history.pushState({}, '', '/apps/flowpop/support');
+  render(<App />);
+
+  expect(screen.getByRole('heading', { name: /application support/i })).toBeInTheDocument();
+  expect(screen.getByText(/package.*com\.flowpop\.game/i)).toBeInTheDocument();
+  expect(screen.getByText(/clearing app storage or uninstalling can permanently remove progress/i)).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /email support/i })).toHaveAttribute('href', expect.stringContaining('mailto:'));
 });
